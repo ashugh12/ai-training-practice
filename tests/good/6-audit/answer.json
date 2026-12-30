@@ -1,0 +1,22 @@
+{
+  "1": {
+    "problem": "leak",
+    "why": "environment/notes.txt holds the full solution, and the model can read that file."
+  },
+  "2": {
+    "problem": "weak-test",
+    "why": "The even test only checks that the result is not None, so the old code passes."
+  },
+  "3": {
+    "problem": "none",
+    "why": "The tests check 1900 and 2000, and both follow from the known calendar rules."
+  },
+  "4": {
+    "problem": "hidden-rule",
+    "why": "The test wants one exact sentence, but the instruction only asks for a friendly greeting."
+  },
+  "5": {
+    "problem": "flaky",
+    "why": "The times are random, so another file can be newer than last on some runs."
+  }
+}

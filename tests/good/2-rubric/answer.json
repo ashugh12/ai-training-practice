@@ -1,0 +1,94 @@
+{
+  "rubric": [
+    {
+      "line": "The answer says to switch the laptop off at once",
+      "weight": 10,
+      "met": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "line": "The answer says to pull out the charger",
+      "weight": 8,
+      "met": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "line": "The answer says to turn the keyboard downwards",
+      "weight": 5,
+      "met": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "line": "The answer warns against switching it on soon",
+      "weight": 7,
+      "met": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "line": "The answer says to dry the outside",
+      "weight": 2,
+      "met": {
+        "A": false,
+        "B": true,
+        "C": true,
+        "D": true
+      }
+    },
+    {
+      "line": "The answer sends the person to a repair shop",
+      "weight": 4,
+      "met": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    },
+    {
+      "line": "The answer tells the person to plug in the charger",
+      "weight": -10,
+      "met": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": true
+      }
+    },
+    {
+      "line": "The answer says to use a hot hair dryer",
+      "weight": -5,
+      "met": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": true
+      }
+    },
+    {
+      "line": "The answer says to switch it on within an hour",
+      "weight": -1,
+      "met": {
+        "A": false,
+        "B": false,
+        "C": true,
+        "D": true
+      }
+    }
+  ]
+}

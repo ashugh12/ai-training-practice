@@ -1,0 +1,32 @@
+[
+ {
+  "label": "pick_up",
+  "from": 2.1,
+  "to": 3.2
+ },
+ {
+  "label": "put_in",
+  "from": 5.1,
+  "to": 5.6
+ },
+ {
+  "label": "pick_up",
+  "from": 9.1,
+  "to": 10
+ },
+ {
+  "label": "drop",
+  "from": 10.5,
+  "to": 11
+ },
+ {
+  "label": "pick_up",
+  "from": 13.1,
+  "to": 14
+ },
+ {
+  "label": "put_in",
+  "from": 15.7,
+  "to": 16.2
+ }
+]

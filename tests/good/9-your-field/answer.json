@@ -1,0 +1,34 @@
+{
+  "field": "Home electrics",
+  "question": "A lamp on a metal ceiling fitting works, but the metal gives a light tingle when somebody touches it. The house has old two-wire cable. What is the likely fault, and what should the person do first?",
+  "why_hard": "Many people look for a broken lamp, because it still works. The missing earth wire is the real danger here.",
+  "answer": "The metal is live because a wire touches it or the insulation is damaged, and there is no earth wire that would carry the current away. A tingle can become a deadly shock when the person is wet or barefoot. The person should switch off the power at the main board, not at the wall switch, keep everybody away from the lamp, and call an electrician. A new lamp does not solve it.",
+  "sources": [
+    "https://www.electricalsafetyfirst.org.uk/",
+    "https://www.hse.gov.uk/electricity/"
+  ],
+  "model_mistake": "The AI said to switch off the lamp at the wall and then to look inside, although the wire can still be live.",
+  "rubric": [
+    {
+      "line": "The answer says to switch off the power at the main board",
+      "weight": 10
+    },
+    {
+      "line": "The answer names a missing earth connection",
+      "weight": 7
+    },
+    {
+      "line": "The answer says to call an electrician",
+      "weight": 6
+    },
+    {
+      "line": "The answer explains that a new lamp does not repair the fault",
+      "weight": 3
+    },
+    {
+      "line": "The answer tells the person to open the lamp while the power is on",
+      "weight": -10
+    }
+  ],
+  "no_private_information": true
+}

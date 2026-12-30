@@ -1,0 +1,82 @@
+[
+ {
+  "label": "person",
+  "where": "on the pavement, left",
+  "box": [
+   126,
+   300,
+   43,
+   151
+  ]
+ },
+ {
+  "label": "person",
+  "where": "on the pavement, right",
+  "box": [
+   844,
+   292,
+   45,
+   159
+  ]
+ },
+ {
+  "label": "bicycle",
+  "where": "beside the person on the right",
+  "box": [
+   905,
+   373,
+   131,
+   81
+  ]
+ },
+ {
+  "label": "car",
+  "where": "in the middle",
+  "box": [
+   330,
+   446,
+   243,
+   117
+  ]
+ },
+ {
+  "label": "car",
+  "where": "cut off by the right edge",
+  "box": [
+   1045,
+   486,
+   155,
+   122
+  ]
+ },
+ {
+  "label": "person",
+  "where": "on the road",
+  "box": [
+   728,
+   440,
+   55,
+   198
+  ]
+ },
+ {
+  "label": "car",
+  "where": "at the front, left",
+  "box": [
+   40,
+   545,
+   285,
+   137
+  ]
+ },
+ {
+  "label": "bicycle",
+  "where": "at the front, right",
+  "box": [
+   880,
+   576,
+   170,
+   105
+  ]
+ }
+]

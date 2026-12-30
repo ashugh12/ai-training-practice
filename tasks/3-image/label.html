@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draw boxes</title>
+<style>:root{font-family:system-ui,sans-serif;color:#17171b}body{margin:0;padding:24px;background:#f7f6fb}main{max-width:1200px;margin:auto}h1{font-size:28px;margin:0 0 6px}p{line-height:1.5;margin:0 0 14px}button{min-height:42px;padding:0 16px;border:1.5px solid #c6c2d2;border-radius:11px;background:#fff;color:inherit;font:600 16px system-ui;cursor:pointer}button[aria-pressed=true],button.go{background:#17171b;border-color:#17171b;color:#fff}button:focus-visible{outline:3px solid #8f83cc;outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}canvas{display:block;width:100%;height:auto;border-radius:16px;background:#fff;touch-action:none}ol{padding-left:22px}li{margin:0 0 6px}li button{min-height:32px;padding:0 10px;font-size:14px;margin-left:8px}</style>
+<main>
+<h1>Draw boxes</h1>
+<p>Choose a label, then draw from one corner to the other. Press Save when you are done, and put the file into this folder in place of the old answer.json.</p>
+<div class="row" id="labels"></div>
+<canvas id="c" width="1200" height="700" aria-label="A street. Draw boxes with the mouse."></canvas>
+<div class="row" style="margin-top:14px"><button class="go" id="save">Save answer.json</button><button id="undo">Take back the last one</button><span id="n" role="status">0 boxes</span></div>
+<ol id="list"></ol>
+</main>
+<script>
+const c = document.getElementById("c"), g = c.getContext("2d"), img = new Image(), colours = { car: "#d6336c", person: "#5f3dc4", bicycle: "#0b7285" };
+let label = "car", boxes = [], from = null, now = null;
+const at = (e) => { const r = c.getBoundingClientRect(); return [Math.min(Math.max((e.clientX - r.left) * c.width / r.width, 0), c.width), Math.min(Math.max((e.clientY - r.top) * c.height / r.height, 0), c.height)]; };
+const box = (a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])].map(Math.round);
+function draw() {
+  g.drawImage(img, 0, 0); g.lineWidth = 3; g.font = "600 17px system-ui";
+  for (const b of now ? [...boxes, { label, box: box(from, now) }] : boxes) { g.strokeStyle = g.fillStyle = colours[b.label]; g.strokeRect(...b.box); g.fillText(b.label, b.box[0] + 4, Math.max(b.box[1] - 6, 16)); }
+}
+function show() {
+  document.getElementById("n").textContent = boxes.length + (boxes.length === 1 ? " box" : " boxes");
+  const list = document.getElementById("list"); list.replaceChildren(...boxes.map((b, i) => { const li = document.createElement("li"), x = document.createElement("button"); li.textContent = b.label + " " + b.box.join(", "); x.textContent = "Delete"; x.onclick = () => { boxes.splice(i, 1); show(); }; li.append(x); return li; }));
+  draw();
+}
+for (const l of Object.keys(colours)) { const b = document.createElement("button"); b.textContent = l; b.setAttribute("aria-pressed", l === label); b.onclick = () => { label = l; for (const x of document.getElementById("labels").children) x.setAttribute("aria-pressed", x === b); }; document.getElementById("labels").append(b); }
+c.onpointerdown = (e) => { from = now = at(e); c.setPointerCapture(e.pointerId); };
+c.onpointermove = (e) => { if (from) { now = at(e); draw(); } };
+c.onpointerup = () => { if (!from) return; const b = box(from, now); from = now = null; if (b[2] > 5 && b[3] > 5) boxes.push({ label, box: b }); show(); };
+c.onpointercancel = () => { from = now = null; draw(); };
+document.getElementById("undo").onclick = () => { boxes.pop(); show(); };
+document.getElementById("save").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(boxes, null, 1)], { type: "application/json" })); a.download = "answer.json"; a.click(); };
+img.onload = draw; img.src = "street.png";
+</script>
+</html>

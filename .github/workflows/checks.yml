@@ -1,0 +1,38 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  practice:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ['3.11', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover tests
+  harbor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install harbor
+      - name: The repaired task works in the real Harbor
+        run: |
+          for agent in oracle nop; do harbor run -p tests/good/7-harbor/start -a $agent -o jobs/$agent -y -q; done
+          python3 - <<'PY'
+          import json, pathlib
+          for agent, want in (("oracle", 1), ("nop", 0)):
+              found = [json.loads(f.read_text())["reward"] for f in pathlib.Path("jobs", agent).rglob("reward.json")]
+              print(agent, found)
+              assert found and all(r == want for r in found)
+          PY

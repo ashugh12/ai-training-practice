@@ -1,0 +1,28 @@
+{
+  "numbers": {
+    "result": 15.0,
+    "fees": 13.0,
+    "closed": 6,
+    "wins": 3,
+    "worst": "KITE",
+    "still_open": [
+      "MOSS"
+    ]
+  },
+  "claims": {
+    "1": true,
+    "2": false,
+    "3": true,
+    "4": false,
+    "5": false,
+    "6": true
+  },
+  "explain": {
+    "date": "2026-02-17",
+    "symbol": "KITE",
+    "side": "sell",
+    "qty": "20",
+    "reason_then": "The price had fallen under the line where I said I would stop, so I sold everything on that day and did not wait.",
+    "looking_back": "The rule was right, but the position was too big for this small account."
+  }
+}

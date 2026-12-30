@@ -1,0 +1,26 @@
+{
+  "1": {
+    "pick": "A",
+    "reason": "One mile is 1.609 km, so 5 miles are 8.05 km. Answer B says 7.5 km, which is wrong."
+  },
+  "2": {
+    "pick": "B",
+    "reason": "The person asked for exactly three tips. Answer A gives four, so it breaks the only rule."
+  },
+  "3": {
+    "pick": "B",
+    "reason": "A set does not keep the order, and the person asked to keep it. Dict keys do."
+  },
+  "4": {
+    "pick": "A",
+    "reason": "Answer B says popular and plans to grow, and neither of these is in the text."
+  },
+  "5": {
+    "pick": "B",
+    "reason": "France won in 1998. Answer A accepts a false idea and invents reasons for it."
+  },
+  "6": {
+    "pick": "A",
+    "reason": "The limit was 40 words. Answer A keeps it, and answer B is far too long."
+  }
+}

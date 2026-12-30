@@ -1,0 +1,45 @@
+{
+  "1": {
+    "problem": "leak",
+    "proof": [
+      "notes"
+    ]
+  },
+  "2": {
+    "problem": "weak-test",
+    "proof": [
+      "not none",
+      "even",
+      "test_median_runs",
+      "is not None"
+    ]
+  },
+  "3": {
+    "problem": "none",
+    "proof": [
+      "1900",
+      "2000",
+      "2100",
+      "rule",
+      "calendar"
+    ]
+  },
+  "4": {
+    "problem": "hidden-rule",
+    "proof": [
+      "exact",
+      "lovely",
+      "sentence",
+      "wording",
+      "friendly",
+      "hey"
+    ]
+  },
+  "5": {
+    "problem": "flaky",
+    "proof": [
+      "random",
+      "time"
+    ]
+  }
+}

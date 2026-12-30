@@ -1,0 +1,15 @@
+{
+  "field": "",
+  "question": "",
+  "why_hard": "",
+  "answer": "",
+  "sources": [],
+  "model_mistake": "",
+  "rubric": [
+    {
+      "line": "The answer ...",
+      "weight": 5
+    }
+  ],
+  "no_private_information": false
+}

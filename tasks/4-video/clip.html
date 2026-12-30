@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mark events in a clip</title>
+<style>:root{font-family:system-ui,sans-serif;color:#17171b}body{margin:0;padding:24px;background:#f7f6fb}main{max-width:1200px;margin:auto}h1{font-size:28px;margin:0 0 6px}p{line-height:1.5;margin:0 0 14px}button{min-height:42px;padding:0 16px;border:1.5px solid #c6c2d2;border-radius:11px;background:#fff;color:inherit;font:600 16px system-ui;cursor:pointer}button[aria-pressed=true],button.go{background:#17171b;border-color:#17171b;color:#fff}button:focus-visible{outline:3px solid #8f83cc;outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}canvas{display:block;width:100%;height:auto;border-radius:16px;background:#fff;touch-action:none}ol{padding-left:22px}li{margin:0 0 6px}li button{min-height:32px;padding:0 10px;font-size:14px;margin-left:8px} input[type=range]{width:100%;accent-color:#6f62b5}</style>
+<main>
+<h1>Mark events in a clip</h1>
+<p>Move to the first moment of an event and press Start. Move to its last moment, choose what happened, and press Add. Click the slider first, and the arrow keys move the clip by a tenth of a second.</p>
+<canvas id="c" width="1100" height="520" aria-label="A hand moves things on a table."></canvas>
+<input id="t" type="range" min="0" max="20" step="0.1" value="0" aria-label="Time in seconds">
+<div class="row"><button class="go" id="play">Play</button><button id="back">Back 0.1</button><button id="on">On 0.1</button><strong id="time">0.0 s</strong></div>
+<div class="row"><button id="start">Start here</button><span id="from">No start yet</span><button data-l="pick_up">Add pick_up</button><button data-l="put_in">Add put_in</button><button data-l="drop">Add drop</button></div>
+<ol id="list"></ol>
+<div class="row"><button class="go" id="save">Save answer.json</button><span id="said" role="status"></span></div>
+</main>
+<script>
+const c = document.getElementById("c"), g = c.getContext("2d"), t = document.getElementById("t"), marks = [];
+let from = null, going = 0;
+// Each line: second, x, y. Between two lines the thing moves evenly.
+const hand = [[0, 950, 90], [1, 950, 90], [2, 220, 350], [2.4, 220, 350], [3.2, 220, 190], [5, 800, 190], [6, 800, 90], [8, 430, 90], [9, 430, 350], [9.3, 430, 350], [10, 430, 200], [10.4, 520, 200], [11.4, 520, 90], [12.4, 520, 90], [13, 520, 350], [13.3, 520, 350], [14, 520, 190], [15.6, 800, 190], [16.6, 950, 90], [20, 950, 90]];
+const ball = [[0, 220, 375], [2.4, 220, 375], [3.2, 220, 215], [5, 800, 215], [5.6, 780, 372], [20, 780, 372]];
+const cube = [[0, 430, 375], [9.3, 430, 375], [10, 430, 225], [10.4, 520, 225], [11, 520, 375], [13.3, 520, 375], [14, 520, 215], [15.6, 800, 215], [16.2, 822, 372], [20, 822, 372]];
+const where = (path, s) => { let i = 0; while (i < path.length - 2 && path[i + 1][0] <= s) i++; const [a, b] = [path[i], path[i + 1]], k = Math.min(Math.max((s - a[0]) / (b[0] - a[0]), 0), 1); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; };
+function draw() {
+  const s = +t.value; g.fillStyle = "#f2f0fa"; g.fillRect(0, 0, 1100, 520); g.fillStyle = "#c9b79c"; g.fillRect(0, 400, 1100, 120);
+  const [bx, by] = where(ball, s), [qx, qy] = where(cube, s), [hx, hy] = where(hand, s);
+  g.fillStyle = "#c0574f"; g.beginPath(); g.arc(bx, by, 25, 0, 7); g.fill(); g.fillStyle = "#2f7d6b"; g.fillRect(qx - 23, qy - 23, 46, 46);
+  g.fillStyle = "rgb(111 98 181 / .55)"; g.beginPath(); g.moveTo(725, 300); g.lineTo(875, 300); g.lineTo(855, 402); g.lineTo(745, 402); g.fill();
+  g.fillStyle = "#8a5a3c"; g.beginPath(); g.roundRect(hx - 34, hy - 46, 68, 44, 18); g.fill(); g.fillRect(hx - 32, hy - 14, 12, 34); g.fillRect(hx + 20, hy - 14, 12, 34); g.fillStyle = "#3f6fae"; g.fillRect(hx - 22, hy - 400, 44, 358);
+  document.getElementById("time").textContent = s.toFixed(1) + " s";
+}
+const go = (s) => { t.value = Math.min(Math.max(s, 0), 20).toFixed(1); draw(); };
+const stop = () => { cancelAnimationFrame(going); going = 0; document.getElementById("play").textContent = "Play"; };
+document.getElementById("play").onclick = () => { if (going) return stop(); if (+t.value >= 20) go(0); document.getElementById("play").textContent = "Stop"; const zero = performance.now() - t.value * 1000, step = (n) => { go((n - zero) / 1000); if (+t.value >= 20) return stop(); going = requestAnimationFrame(step); }; going = requestAnimationFrame(step); };
+t.oninput = () => { stop(); draw(); };
+document.getElementById("back").onclick = () => { stop(); go(+t.value - 0.1); }; document.getElementById("on").onclick = () => { stop(); go(+t.value + 0.1); };
+document.getElementById("start").onclick = () => { stop(); from = +t.value; document.getElementById("from").textContent = "From " + from.toFixed(1) + " s"; };
+function show() { document.getElementById("list").replaceChildren(...marks.map((m, i) => { const li = document.createElement("li"), x = document.createElement("button"); li.textContent = m.label + ", from " + m.from.toFixed(1) + " to " + m.to.toFixed(1); x.textContent = "Delete"; x.onclick = () => { marks.splice(i, 1); show(); }; li.append(x); return li; })); }
+for (const b of document.querySelectorAll("[data-l]")) b.onclick = () => { stop(); const said = document.getElementById("said"); if (from === null || +t.value <= from) { said.textContent = "Set a start first, then move forward."; return; } said.textContent = ""; marks.push({ label: b.dataset.l, from, to: +t.value }); marks.sort((x, y) => x.from - y.from); from = null; document.getElementById("from").textContent = "No start yet"; show(); };
+document.getElementById("save").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(marks, null, 1)], { type: "application/json" })); a.download = "answer.json"; a.click(); };
+draw();
+</script>
+</html>

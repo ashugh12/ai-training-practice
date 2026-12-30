@@ -1,0 +1,14 @@
+{
+  "rubric": [
+    {
+      "line": "The answer says ...",
+      "weight": 5,
+      "met": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      }
+    }
+  ]
+}
