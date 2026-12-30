@@ -36,3 +36,21 @@ jobs:
               print(agent, found)
               assert found and all(r == want for r in found)
           PY
+  skill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install harbor
+      - name: The skill passes the safety scan
+        run: npx -y skill-safety-lint skills
+      - name: The example task holds in the real Harbor
+        run: python skills/build-harbor-task/scripts/prove.py skills/build-harbor-task/assets/cafe-hours --solutions 2
+      - name: The check catches the empty task that Harbor begins with
+        run: |
+          harbor init practice/empty --task -o /tmp/new
+          if python skills/build-harbor-task/scripts/prove.py /tmp/new/empty > found.txt; then cat found.txt; echo "It should have failed"; exit 1; fi
+          cat found.txt
+          grep -q "BAD  doing nothing" found.txt

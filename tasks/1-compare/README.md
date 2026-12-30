@@ -91,3 +91,8 @@
 **Answer B**
 
 > Thank you so very much for thinking of me and for the beautiful invitation, which I have put on my fridge. It is with a heavy heart that I have to tell you that I cannot be there, as I will be travelling that week for work. I wish you both a truly wonderful day full of joy, and I would love to see all the photos when I am back.
+
+## Learn more
+
+- [Learning from human feedback, Hugging Face, 61 min](https://www.youtube.com/watch?v=2MBJOuVq380)
+- [All lessons](../../docs/LESSONS.md)

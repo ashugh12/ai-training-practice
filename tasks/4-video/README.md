@@ -24,3 +24,9 @@ You pass an event when the label is right and your times overlap ours by 70 perc
 
 - Watch the whole clip once before you mark anything.
 - Go to the edge of an event one step at a time. Your first guess is usually late.
+
+## Learn more
+
+- [Track mode, CVAT, 15 min](https://www.youtube.com/watch?v=vzaFFfRFbb8)
+- [The same in a real video, 17 min](https://www.youtube.com/watch?v=4c6zFssovNY)
+- [All lessons](../../docs/LESSONS.md)

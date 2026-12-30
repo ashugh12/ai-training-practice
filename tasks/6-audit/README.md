@@ -24,3 +24,8 @@ Write the word in `answer.json`, with a reason of 8 words or more. Name the file
 2. Read the tests. Would your version pass? Would a lazy, wrong version pass too?
 3. Look at everything in `environment/`. The model sees all of it.
 4. Ask what changes if you run it a hundred times.
+
+## Learn more
+
+- [What makes a good Terminal-Bench task, to read](https://www.tbench.ai/news/writing-a-good-terminal-bench-task)
+- [All lessons](../../docs/LESSONS.md)

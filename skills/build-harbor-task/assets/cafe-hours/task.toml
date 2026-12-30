@@ -1,0 +1,23 @@
+schema_version = "1.4"
+artifacts = ["/app/paid_minutes.json"]
+
+[task]
+name = "practice/cafe-hours"
+version = "1.0.0"
+description = "Work out paid minutes from a list of shifts"
+keywords = ["csv", "time", "example"]
+
+[metadata]
+difficulty = "easy"
+category = "data-processing"
+
+[agent]
+timeout_sec = 300.0
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0

@@ -38,3 +38,8 @@ class Issue(unittest.TestCase):
 
 - Do not look into `key/` first. In a real project, that would be cheating.
 - A test that passes on the old code proves nothing.
+
+## Learn more
+
+- [How SWE-bench was built, Stanford, 82 min](https://www.youtube.com/watch?v=heiGKFgvJvk)
+- [All lessons](../../docs/LESSONS.md)

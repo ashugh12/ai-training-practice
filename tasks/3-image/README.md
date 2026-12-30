@@ -21,3 +21,9 @@ You pass a box when it has the right label and overlaps ours by 80 percent or mo
 ## Try the real tools too
 
 [CVAT](https://docs.cvat.ai/) and [Label Studio](https://labelstud.io/guide/) are free and open source. Load `street.png`, use the same three labels and export as COCO. This check reads COCO files too.
+
+## Learn more
+
+- [Bounding box, CVAT, 3 min](https://www.youtube.com/watch?v=TDae8RkGbKk)
+- [The same in a small project, 8 min](https://www.youtube.com/watch?v=Ry16KHOe4gw)
+- [All lessons](../../docs/LESSONS.md)

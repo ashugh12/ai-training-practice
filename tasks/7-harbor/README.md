@@ -37,3 +37,10 @@ harbor run -p my/7-harbor/start -a nop       # must get 0
 ```
 
 Guide: <https://www.harborframework.com/docs/tasks/task-tutorial>
+
+## Learn more
+
+- [Using Harbor, Daytona, 18 min](https://www.youtube.com/watch?v=3Hggv3abkmI)
+- [Writing tasks and verifiers, Stanford, 73 min](https://www.youtube.com/watch?v=7GW-9ug2nvw)
+- [Build your own task next](../../docs/HARBOR.md)
+- [All lessons](../../docs/LESSONS.md)

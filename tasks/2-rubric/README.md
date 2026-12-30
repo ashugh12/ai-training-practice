@@ -40,3 +40,8 @@ The program adds up the points. A good rubric puts the best answer first **becau
 - One line, one thing. If you need "and", make two lines.
 - "The answer is clear" cannot be scored. "The answer says to pull out the charger" can.
 - Two people who have never met must give the same true or false.
+
+## Learn more
+
+- [AI evaluations in 50 minutes, Peter Yang with Hamel Husain](https://www.youtube.com/watch?v=uiza7wp1KrE)
+- [All lessons](../../docs/LESSONS.md)

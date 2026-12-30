@@ -30,8 +30,19 @@ On some computers the command is `python3`.
 
 Not a programmer? Do 1, 2, 3, 4 and 9.
 
+## Build your own Harbor task
+
+[Your first Harbor task](docs/HARBOR.md) shows the way in seven steps. Or let your AI app teach you and build with you:
+
+```sh
+npx skills add ashugh12/ai-training-practice --skill build-harbor-task
+```
+
+It comes with a [complete example](skills/build-harbor-task/assets/cafe-hours) and a program that proves if your task holds.
+
 ## Read these too
 
+- [Lessons to watch](docs/LESSONS.md), one or more for tasks 1 to 7, from Stanford, CVAT, Hugging Face and others
 - [What the job listings ask for](docs/JOBS.md), read on Mercor, micro1, Handshake AI and Begun
 - [The tools, and which are free](docs/TOOLS.md)
 - [Work safely](docs/SAFETY.md): the rules that cost people their account, and how to spot a scam
