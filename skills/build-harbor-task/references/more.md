@@ -4,12 +4,12 @@ Begin with the simple form. Take one of these only when the task needs it, and r
 
 | You need | Harbor has | Page |
 |---|---|---|
-| Work in phases, each with its own score | Steps: `harbor init name/task --task --steps 3` | https://www.harborframework.com/docs/tasks/multi-step |
-| A database or a server next to the agent | More boxes: `environment/docker-compose.yaml`. The agent's box is always called `main` | https://www.harborframework.com/docs/tasks/multi-container |
-| Partial points, or an AI that judges text | Reward Kit | https://www.harborframework.com/docs/rewardkit/quick-start |
-| No internet, or only some sites | `network_mode` in `task.toml`: `public`, `no-network` or `allowlist` | https://www.harborframework.com/docs/tasks/network-policies |
-| More memory, or a graphics card | `memory_mb`, `cpus`, `gpus` under `[environment]` | https://www.harborframework.com/docs/tasks/resources |
-| Many tasks together | A dataset: `harbor init name/set --dataset` | https://www.harborframework.com/docs/datasets/create-a-dataset |
+| Work in phases, each with its own score | Steps: `harbor init name/task --task --steps 3` | https://docs.harborframework.com/tasks/multi-step |
+| A database or a server next to the agent | More boxes: `environment/docker-compose.yaml`. The agent's box is always called `main` | https://docs.harborframework.com/tasks/multi-container |
+| Partial points, or an AI that judges text | Reward Kit | https://docs.harborframework.com/rewardkit/quick-start |
+| No internet, or only some sites | `network_mode` in `task.toml`: `public`, `no-network` or `allowlist` | https://docs.harborframework.com/tasks/network-policies |
+| More memory, or a graphics card | `memory_mb`, `cpus`, `gpus` under `[environment]` | https://docs.harborframework.com/tasks/resources |
+| Many tasks together | A dataset: `harbor init name/set --dataset` | https://docs.harborframework.com/datasets/create-a-dataset |
 
 ## Three warnings
 

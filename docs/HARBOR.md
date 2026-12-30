@@ -1,6 +1,6 @@
 # Your first Harbor task
 
-[Harbor](https://www.harborframework.com/docs) is a free, open tool. It puts an AI agent in a closed box, gives it a job, and scores what it leaves behind. Here is how to go at it, from nothing to a task that holds.
+[Harbor](https://docs.harborframework.com/) is a free, open tool. It puts an AI agent in a closed box, gives it a job, and scores what it leaves behind. Here is how to go at it, from nothing to a task that holds.
 
 ## Let your AI teach you, or build with you
 

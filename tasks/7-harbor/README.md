@@ -36,7 +36,7 @@ harbor run -p my/7-harbor/start -a oracle    # must get 1
 harbor run -p my/7-harbor/start -a nop       # must get 0
 ```
 
-Guide: <https://www.harborframework.com/docs/tasks/task-tutorial>
+Guide: <https://docs.harborframework.com/tutorials/create-a-task>
 
 ## Learn more
 

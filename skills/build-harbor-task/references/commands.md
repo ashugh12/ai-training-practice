@@ -47,4 +47,4 @@ Agents need a key, for example `ANTHROPIC_API_KEY`, in the terminal. Never write
 4. **The box does not build.** Build it alone: `docker build environment`.
 5. **It works here and not elsewhere.** A package has no exact version, or something is downloaded during the test.
 
-All options: https://www.harborframework.com/docs
+All options: https://docs.harborframework.com/

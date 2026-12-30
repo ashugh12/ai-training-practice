@@ -47,4 +47,4 @@ Two paragraphs are often enough. Each extra sentence can bring a new doubt, or a
 
 - What makes a good task, by a reviewer of Terminal-Bench: https://www.tbench.ai/news/writing-a-good-terminal-bench-task
 - The makers of Harbor on tasks and verifiers, Stanford, 73 minutes: https://www.youtube.com/watch?v=7GW-9ug2nvw
-- The parts of a task, Harbor: https://www.harborframework.com/docs/tasks
+- The parts of a task, Harbor: https://docs.harborframework.com/tasks/overview

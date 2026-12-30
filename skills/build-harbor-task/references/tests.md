@@ -54,5 +54,5 @@ Then the tests must run code that the agent wrote, and that code can attack the 
 
 ## Read more
 
-- Stopping cheats, from the makers of Harbor: https://www.harborframework.com/docs/news/reward-hacking
-- The second box: https://www.harborframework.com/docs/tasks/separate-verifier
+- Stopping cheats, from the makers of Harbor: https://docs.harborframework.com/news/reward-hacking
+- The second box: https://docs.harborframework.com/tasks/separate-verifier

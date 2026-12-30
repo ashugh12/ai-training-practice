@@ -6,7 +6,7 @@ You can learn all of this work with free tools.
 |---|---|---|---|
 | Boxes, shapes and video | CVAT | Open source, and a free plan online | [Docs](https://docs.cvat.ai/) |
 | Text, pictures, sound, comparing answers | Label Studio | Open source | [Guide](https://labelstud.io/guide/) and the [template for comparing two answers](https://labelstud.io/templates/generative-pairwise-human-preference) |
-| Tasks for AI agents | Harbor | Open source | [First task, step by step](https://www.harborframework.com/docs/tasks/task-tutorial) |
+| Tasks for AI agents | Harbor | Open source | [First task, step by step](https://docs.harborframework.com/tutorials/create-a-task) |
 | Repository tasks | SWE-bench | Open source. It wants about 120 GB of free space | [How it scores](https://www.swebench.com/SWE-bench/guides/evaluation/) |
 | The box that a task runs in | Docker | Free for personal use | [Get started](https://docs.docker.com/get-started/) |
 | Tests in Python | pytest | Open source | [Get started](https://docs.pytest.org/en/stable/getting-started.html) |
