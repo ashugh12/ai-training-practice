@@ -220,7 +220,7 @@ def close(a, b):
 def trading_facts(path):
     """First in, first out. Fees of both sides count."""
     open_, done, fees = {}, [], 0.0
-    for r in csv.DictReader(path.open(encoding="utf-8")):
+    for r in csv.DictReader(path.read_text(encoding="utf-8").splitlines()):
         q, p, f = int(r["qty"]), float(r["price"]), float(r["fee"])
         fees += f
         if r["side"] == "buy":
@@ -241,7 +241,7 @@ def trading(mine, key):
     for i, k in right["claims"].items():
         out.append((a.get("claims", {}).get(i) == k, f"sentence {i} of the AI: true or false"))
     e = a.get("explain", {})
-    rows = list(csv.DictReader((here / "tasks/8-trading/trades.csv").open(encoding="utf-8")))
+    rows = list(csv.DictReader((here / "tasks/8-trading/trades.csv").read_text(encoding="utf-8").splitlines()))
     hit = any(all(str(e.get(c, "")).strip().lower() == r[c].lower() for c in ("date", "symbol", "side", "qty")) for r in rows)
     out.append((hit, "the trade you explain is really in the file: date, symbol, side and qty"))
     then, later = str(e.get("reason_then", "")), str(e.get("looking_back", ""))
